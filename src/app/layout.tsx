@@ -7,6 +7,7 @@ import { UIProvider } from "@/context/UIContext";
 import { RotatePrompt } from "@/components/layout/RotatePrompt";
 import { OrganizationSchema, WebSiteSchema } from "@/components/seo/SchemaMarkup";
 import { GoogleAnalytics } from "@/components/seo/GoogleAnalytics";
+import { AdScript } from "@/components/seo/AdScript";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -73,6 +74,7 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <GoogleAnalytics />
+        <AdScript />
         <OrganizationSchema />
         <WebSiteSchema />
         <UIProvider>
