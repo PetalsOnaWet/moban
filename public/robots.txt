@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://unblockedgames76.com/sitemap.xml
+Sitemap: https://unblocked-games-76.space/sitemap.xml
