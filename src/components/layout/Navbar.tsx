@@ -140,6 +140,16 @@ export function Navbar() {
             <Search size={22} />
         </button>
         
+        {/* VIP: $9.90 lifetime no ads */}
+        <button
+          type="button"
+          data-vip-open
+          style={{ background: 'linear-gradient(135deg, #FF6B6B, #FF8E53)', color: '#FFF', border: 'none', borderRadius: '99px', padding: '6px 10px', fontSize: '13px', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', boxShadow: '0 4px 12px rgba(255, 107, 107, 0.3)' }}
+        >
+          <span style={{ fontSize: '14px' }}>💖</span>
+          <span className="desktop-only">No Ads</span>
+        </button>
+
         {/* Fancy Theme Switcher */}
         <div 
           onClick={toggleTheme}
