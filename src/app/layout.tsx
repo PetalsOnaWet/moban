@@ -75,8 +75,6 @@ export default function RootLayout({
       <body>
         <GoogleAnalytics />
         <AdScript />
-        {/* Shared $9.90 lifetime no-ads VIP */}
-        <script src="https://game-vip.lalon163.workers.dev/vip.js" data-site="unblocked-games-76.space" defer />
         <OrganizationSchema />
         <WebSiteSchema />
         <UIProvider>

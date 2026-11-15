@@ -19,10 +19,6 @@ export default function TermsPage() {
     {
       title: "5. Limitation of Liability",
       content: "In no event shall Unblocked Games 76 be liable for any indirect, incidental, special, consequential, or punitive damages arising out of your access to or use of the services."
-    },
-    {
-      title: "VIP (No Ads) Purchases",
-      content: "VIP is an optional one-time payment of $9.90 that removes ads on our game sites for the life of the sites. It is not a subscription and is never charged again. Payment is processed securely by Stripe; we never see your card details and keep only the email you paid with so you can restore VIP on another device or another of our game sites. If something is wrong with your purchase, contact us within 14 days for a refund. A refund ends VIP."
     }
   ];
 
