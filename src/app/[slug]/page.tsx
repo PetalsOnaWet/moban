@@ -25,7 +25,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
       title: `Unblocked Games 76: ${cleanTitle}${pageSuffix} - Best Free Online Games`,
       description: `Play the best ${cleanTitle.toLowerCase()} for free online at Unblocked Games 76. Experience high-performance, unrestricted gaming.`,
       alternates: {
-        canonical: `/${decodedSlug}/`,
+        canonical: `/${decodedSlug}`,
       }
     };
   }
@@ -37,7 +37,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
       title: `Unblocked Games 76: ${game.title} - Play Free Online & Unblocked`,
       description: `${game.description} Play ${game.title} unblocked for school and work on Unblocked Games 76. No downloads, 100% free.`,
       alternates: {
-        canonical: `/${decodedSlug}/`,
+        canonical: `/${decodedSlug}`,
       }
     };
   }

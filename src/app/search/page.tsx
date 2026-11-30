@@ -18,7 +18,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
       follow: true,
     },
     alternates: {
-      canonical: `${siteConfig.url}/search/`,
+      canonical: `${siteConfig.url}/search`,
     }
   };
 }

@@ -10,7 +10,7 @@ export async function GET() {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   ${allPages
     .map((page) => {
-      const url = `${siteConfig.url}${page}${page.endsWith("/") ? "" : "/"}`;
+      const url = page === "" ? `${siteConfig.url}/` : `${siteConfig.url}${page}`;
       return `
   <url>
     <loc>${url}</loc>

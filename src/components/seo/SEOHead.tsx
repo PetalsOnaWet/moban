@@ -18,7 +18,7 @@ export function SEOHead({ title, description, canonical }: SEOProps) {
       <meta name="keywords" content={siteConfig.keywords.join(", ")} />
       
       {/* Canonical URL (SEO Expert requirement: end with trailing slash) */}
-      <link rel="canonical" href={url.endsWith("/") ? url : `${url}/`} />
+      <link rel="canonical" href={url} />
 
       {/* Open Graph / Facebook */}
       <meta property="og:type" content="website" />
