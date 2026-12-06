@@ -2,11 +2,19 @@
 
 import { Tag, Globe } from "lucide-react";
 import Link from "next/link";
+import type React from "react";
 import { Game } from "@/lib/core/games";
 
 interface GameTagsProps {
   game?: Game;
 }
+
+// Only tags that have a real category page are links; the rest are plain labels
+// (linking every tag produced hundreds of /<tag>-games 404s). Add a slug here
+// when a new category page ships.
+const TAG_PAGES = new Set<string>([
+  "new-games", "hot-games", "action-games", "adventure-games", "arcade-games", "horror-games", "racing-games", "rhythm-games", "simulation-games", "sports-games", "strategy-games",
+]);
 
 export function GameTags({ game }: GameTagsProps) {
   // We strictly show tags for the provided game. 
@@ -25,11 +33,13 @@ export function GameTags({ game }: GameTagsProps) {
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
         {allTags.map((tagName, idx) => {
           const isCategory = game ? (tagName.toLowerCase() === game.category.toLowerCase()) : false;
+          const tagSlug = `${tagName.toLowerCase().replace(/\s+/g, '-')}-games`;
+          const Wrapper = (TAG_PAGES.has(tagSlug) ? Link : 'span') as React.ElementType;
           
           return (
-            <Link 
+            <Wrapper 
               key={idx}
-              href={`/${tagName.toLowerCase().replace(/\s+/g, '-')}-games`}
+              href={TAG_PAGES.has(tagSlug) ? `/${tagSlug}` : undefined}
               style={{
                 display: 'flex',
                 alignItems: 'center',
@@ -52,7 +62,7 @@ export function GameTags({ game }: GameTagsProps) {
                   <Tag size={16} color="var(--text-tertiary)" />
               )}
               {tagName}
-            </Link>
+            </Wrapper>
           );
         })}
       </div>
