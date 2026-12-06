@@ -7,7 +7,8 @@
     "build": "next build",
     "build:cf": "npm run build && npx @opennextjs/cloudflare build --dangerouslyUseUnsupportedNextVersion && cp -r public/* .open-next/assets/ && cp -r .open-next/server-functions .open-next/cloudflare .open-next/middleware .open-next/.build .open-next/assets/ && mv .open-next/worker.js .open-next/assets/_worker.js && echo '{\"version\":1,\"include\":[\"/*\"],\"exclude\":[\"/_next/*\",\"/favicon.ico\",\"/logo.webp\",\"/og.webp\",\"/*.txt\",\"/assets/*\",\"/images/*\",\"/games/*\",\"/*.svg\"]}' > .open-next/assets/_routes.json && ls -Ra .open-next/assets",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "deploy": "npm run build:cf && npx wrangler pages deploy .open-next/assets --project-name unblockedgames76 --branch main --commit-dirty=true && node scripts/seo-sync.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.7.0",

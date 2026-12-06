@@ -1,6 +1,7 @@
 import { siteConfig } from "@/config/site";
 import gamesData from "@/config/games-data.json";
 
+import seoState from "../../../seo-state.json";
 export async function GET() {
   const staticPages = ["", "/features", "/wiki", "/faq"];
   const dynamicPages = gamesData.map(game => `/${game.slug}`);
@@ -22,9 +23,17 @@ export async function GET() {
     .join("")}
 </urlset>`;
 
-  return new Response(sitemap, {
+  return new Response(applyLastmod(sitemap), {
     headers: {
       "Content-Type": "application/xml",
     },
   });
+}
+
+// <lastmod> = date the page's visible text last changed, recorded by scripts/seo-sync.mjs after each deploy.
+function applyLastmod(xml: string): string {
+  const state = seoState as Record<string, { date: string }>;
+  return xml.replace(/<loc>\s*([^<\s]+)\s*<\/loc>(\s*)<lastmod>[^<]*<\/lastmod>/g, (m, loc, ws) =>
+    state[loc] ? `<loc>${loc}</loc>${ws}<lastmod>${state[loc].date}</lastmod>` : m
+  );
 }
